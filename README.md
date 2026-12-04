@@ -66,4 +66,4 @@ Config, state and scratch stay outside the repository:
 
 ## Development
 
-Tool versions (Python, Node, shellcheck, actionlint, ruff, gitleaks, markdownlint-cli2) are managed with mise: run `mise trust` and `mise install` once, then use `make check` and `make secrets`. Run `pre-commit install --install-hooks` for the commit hooks, including the secret scan. Add a rule or a skill as described in `common/guides/maintaining.md`.
+Tool versions (Python, shellcheck, actionlint, ruff, gitleaks, rumdl) are managed with mise: run `mise trust` and `mise install` once, then use `make check` and `make secrets`. Run `pre-commit install --install-hooks` for the commit hooks, including the secret scan. Add a rule or a skill as described in `common/guides/maintaining.md`.

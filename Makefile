@@ -3,7 +3,6 @@
 PYTHON       ?= python3
 SHELLCHECK   ?= shellcheck
 ACTIONLINT   ?= actionlint
-MARKDOWNLINT ?= markdownlint-cli2
 RUFF         ?= ruff
 GITLEAKS     ?= gitleaks
 
@@ -30,8 +29,8 @@ lint-python:  ## ruff on the scripts and tests
 lint-actions:  ## actionlint on the workflows
 	$(ACTIONLINT) $(wildcard .github/workflows/*.yml)
 
-lint-markdown:  ## markdownlint (.markdownlint.yaml)
-	$(MARKDOWNLINT) "**/*.md" "#LICENSE.md" "#plan.md" "#.mise" "#node_modules"
+lint-markdown:  ## rumdl (.rumdl.toml)
+	rumdl check .
 
 rules:  ## structure checks of skills, links and rule IDs (scripts/check.py)
 	$(PYTHON) scripts/check.py

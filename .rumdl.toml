@@ -1,0 +1,10 @@
+# Markdown rules (`make lint-markdown`).
+[global]
+disable = ["MD013", "MD057"] # prose and tables are not wrapped, links are not checked
+exclude = ["CHANGELOG.md", "LICENSE.md", "plan.md", "node_modules"]
+
+[MD024]
+siblings-only = true # rule files repeat the labels Rule, Why, Good, Bad, Source and Check
+
+[MD033]
+allowed-elements = ["br", "details", "summary"]

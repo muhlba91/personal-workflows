@@ -39,12 +39,11 @@ repos:
         language: system
         pass_filenames: false
         files: ^scripts/.*\.sh$
-      - id: markdownlint
-        name: markdownlint
-        entry: make lint-markdown
+      - id: rumdl
+        name: rumdl
+        entry: mise exec -- rumdl check
         language: system
-        pass_filenames: false
-        files: \.md$
+        types: [markdown]
       - id: rules
         name: rules
         entry: make rules

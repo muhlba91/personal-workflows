@@ -26,3 +26,7 @@ The source file sets `accounts` (account addresses to scan; empty means all) and
 - `after:` takes a day (`yyyy/MM/dd`), not a time, and includes that day (checked 2026-11).
 - Spark caches downloaded attachments in its own app container. Deleting the scratch directory does not clear that cache.
 - The attachment ID in `spark thread` differs from the message ID; the Attachments table also gives the MIME type.
+- `spark thread` prints every message of a thread, each with its own `ID:` line and its own Attachments table. A forward or reply repeats the attachments under a new message ID and attachment ID, so dedupe by hash.
+- A table row is `ID`, `Name`, `Size`, `MIME Type`, `Path`. The name holds spaces, the size is decimal for large files (`1.9 MB`), and the path reads `(not downloaded, use --download-attachments or the `attachment` command)` until fetched. Match the columns by their two-space gaps and do not require a path.
+- A PDF has MIME type `application/pdf` or a name ending in `.pdf` in any case (`.PDF`). Count signatures (`smime.p7s`), calendar files and images as other attachments.
+- A listed message can carry no PDF, so a candidate count of zero per message is normal; check that the total PDF count equals the sum over all tables before filing.

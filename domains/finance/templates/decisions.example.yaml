@@ -24,3 +24,10 @@ vendors:
     folder: Example Hosting
     match:
       - Example Hosting SAS
+  Example Flying Club:
+    disposition: store
+    root: hobby
+    folder: Example Flying Club/Invoices
+    exemplar: Example Flying Club/Invoices/2026/2026-10.pdf
+    match:
+      - Example Flying Club e.V.

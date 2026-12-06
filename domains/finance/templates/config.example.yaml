@@ -5,6 +5,8 @@ roots:
     path: ~/Documents/Finances/Invoices
   - label: household
     path: ~/Shared/Finances/Invoices
+  - label: hobby
+    path: ~/Documents/Hobby
 sources:
   - mail
   - inbox-folder

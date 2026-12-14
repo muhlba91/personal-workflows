@@ -12,7 +12,6 @@ vendors:
     note: one invoice per month
     match:
       - Example Cloud Ltd
-      - billing.example.com
   Example Shop:
     disposition: ignore
     category: shop orders

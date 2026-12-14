@@ -28,8 +28,7 @@ Add a start date or a longer window to the prompt to widen one run.
 - Only PDFs are candidates; other attachments are counted.
 - A mail source scans the folder named in its source file (default `Inbox`): archived mail is not found.
 - The first run on a long window is large and mostly non-invoice PDFs (terms, forms, shop confirmations); stored decisions and categories shorten later runs.
-- A scanned PDF without text is read visually; a form that is not an invoice is ignored.
+- A scanned PDF without text is read visually by an agent that can view PDFs; otherwise the row is a question. A form that is not an invoice is ignored.
 - Mail that arrives late with a date below the watermark needs a full rescan: ask for an earlier start date.
-- A scanned PDF without text needs an agent that can view PDFs; otherwise the row is a question.
 - Extraction accuracy depends on the document; the approval table shows the extracted date and its label so a misread is visible.
 - Trash needs a backend and an access level that allow it; otherwise the IDs are printed for manual removal.

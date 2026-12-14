@@ -9,7 +9,7 @@
 
 ## Retire a Rule
 
-Remove it from its file and add `<ID> <replacement or ->` to `common/retired.txt`. `make rules` fails when a skill still cites it.
+Remove it from its file and add `<ID> <replacement or ->` to `common/retired.txt`. `make rules` fails while a Markdown file other than the changelog still cites it.
 
 ## Add a Domain
 
@@ -21,9 +21,12 @@ Remove it from its file and add `<ID> <replacement or ->` to `common/retired.txt
 
 See [`../skills/README.md`](../skills/README.md) and [`../connectors/README.md`](../connectors/README.md).
 
-## Before a Public Release
+## Audit for Private Data
 
-1. Review the skeleton, and set a public-safe git author email.
-2. Scan the tree once by hand for email addresses, IBAN-like strings, home paths and names.
-3. Run `gitleaks detect` over the full history.
-4. Create the public repository and push, only when the owner asks.
+1. Scan the tree once by hand for email addresses, IBAN-like strings, home paths and names.
+
+2. Scan the full history:
+
+   ```bash
+   gitleaks detect
+   ```

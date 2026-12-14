@@ -11,7 +11,7 @@ Scope: documents the owner keeps as financial records, today invoices and statem
 
 Roots come from `~/.config/personal-workflows/finance/config.yaml`, written from [`templates/config.example.yaml`](templates/config.example.yaml). Real folders differ: monthly, daily or annual file names, with or without a year folder, account subfolders, other suffix styles and stray files. The skills follow each vendor's newest filed path (the exemplar) instead of one fixed layout.
 
-Both roots are one domain with one write lock under `~/.local/state/personal-workflows/finance/`.
+All roots are one domain with one write lock under `~/.local/state/personal-workflows/finance/`.
 
 ## Skills
 

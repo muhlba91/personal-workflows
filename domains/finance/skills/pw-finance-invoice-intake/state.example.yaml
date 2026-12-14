@@ -1,6 +1,6 @@
 ---
 # ~/.local/state/personal-workflows/finance/pw-finance-invoice-intake/mail.yaml
-watermark: 2026-10-28
+watermark: 2026-10-20
 deferred:
   - hash: 1111111111111111111111111111111111111111111111111111111111111111
     first_seen: 2026-10-20

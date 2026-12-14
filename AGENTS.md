@@ -23,7 +23,7 @@ The README has Layout, Domains and Skills, Install and Configuration sections in
 - A skill is one task and holds no rules; it cites rule IDs. A skill names connector capabilities, never tools.
 - A domain writes its own output trees. Connectors never write them; their only mutation is approval-gated trash.
 - A skill finds the repository by walking up from its `realpath` to `AGENTS.md`.
-- Private files live outside the repository: config in `~/.config/personal-workflows/`, state in `~/.local/state/personal-workflows/`, scratch in `~/.cache/personal-workflows/`. XDG paths replace a repository-root `local.env` because skills run from any directory.
+- Private files live outside the repository: config in `~/.config/personal-workflows/`, state in `~/.local/state/personal-workflows/`, scratch in `~/.cache/personal-workflows/`. The paths are under `~` because skills run from any directory.
 
 ## Rule Format
 

@@ -36,4 +36,4 @@ keywords = ["/users/", "/home/"]
   regexes = ['''/(?:Users|home)/(?:alice|example|runner)/''']
 
 [allowlist]
-paths = ['''^mise\.lock$''', '''^\.mise/''', '''^LICENSE\.md$''', '''^\.ruff_cache/''', '''(^|/)__pycache__/''']
+paths = ['''^mise\.lock$''', '''^\.mise/''', '''^LICENSE\.md$''', '''^\.ruff_cache/''', '''^\.rumdl_cache/''', '''(^|/)__pycache__/''']

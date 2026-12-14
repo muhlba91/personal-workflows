@@ -8,7 +8,7 @@ A mailbox source holds messages, some with attachments. A skill uses these capab
 | read message | message reference | headers, plain-text body, attachment references |
 | list attachments | message reference | attachment reference, file name, size, MIME type |
 | fetch attachment | attachment reference, target path in scratch | the file bytes at the target path |
-| trash (optional) | message references the owner approved | moved to trash, or refused |
+| trash (optional) | message references the owner approved | moved to trash, or refused; an adapter that trashes whole threads states it in its limits |
 
 ## Limits
 

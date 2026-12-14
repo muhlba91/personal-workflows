@@ -4,7 +4,7 @@ A files source is a folder of documents. A skill uses these capabilities and no 
 
 | Capability | Input | Result |
 | --- | --- | --- |
-| list files | folder, optional name pattern | paths, sizes, modification times |
+| list files | folder, optional name pattern | paths |
 | stat | path | size, modification time, content hash |
 | read or copy | path, target path in scratch | the file at the target path |
 

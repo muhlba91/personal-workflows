@@ -9,7 +9,7 @@ Rules for what this repository holds and how it changes. They are not part of a 
 - Good: `Example Hosting Ltd` and `~/Documents/Invoices/Example Hosting/2026/2026-01.pdf`.
 - Bad: a real vendor, a real folder listing or an address from a real invoice.
 - Source: stated 2026-11-25, publication decision.
-- Check: tool:gitleaks
+- Check: judgment
 
 ## WF-06 · must · stated
 

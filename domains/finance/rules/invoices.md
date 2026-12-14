@@ -4,11 +4,11 @@ Rules for filing invoices and statements into the owner's invoice folders.
 
 ## INV-01 · must · observed
 
-- Rule: Name a file after the month of the invoice date printed on the document; take the label in the order invoice date (Rechnungsdatum), then date, then date paid, and ask when none exists or two dates compete.
+- Rule: Name a file after the month of the invoice date printed on the document, or after its day or year where the vendor exemplar does so; take the label in the order invoice date (Rechnungsdatum), then date, then date paid, and ask when none exists or two dates compete.
 - Why: The owner's folders follow this month everywhere, so a statement or an invoice is found by the date on it.
 - Good: an invoice dated 2026-10-28 with a service period in November is `2026-10.pdf`.
 - Bad: naming the file after the due date or the service period.
-- Source: checked against about 500 files of two invoice roots, 2026-11.
+- Source: checked against about 500 files of two invoice roots, 2026-11; stated 2026-12-14, daily and annual names.
 - Check: judgment
 
 ## INV-02 · must · observed
@@ -72,4 +72,22 @@ Rules for filing invoices and statements into the owner's invoice folders.
 - Good: "Example Hosting: manual, last filed 2026-09".
 - Bad: filing a downloaded copy because it matched the vendor.
 - Source: stated 2026-11-25, vendor decision.
+- Check: judgment
+
+## INV-09 · must · stated
+
+- Rule: Ignore terms, appendices, payment confirmations and dunning letters.
+- Why: They are not invoices or statements.
+- Good: the terms attached to an invoice mail are listed as ignored.
+- Bad: filing a payment confirmation as the invoice of its month.
+- Source: stated 2026-12-14, ignored document types.
+- Check: judgment
+
+## INV-10 · must · stated
+
+- Rule: Report a deferred item older than 30 days as expired and treat it as ignored.
+- Why: A deferred item holds back the watermark, so every later run scans from its day.
+- Good: an item first seen 31 days ago is reported once and ignored from then on.
+- Bad: keeping an item deferred for months.
+- Source: stated 2026-12-14, deferred expiry.
 - Check: judgment

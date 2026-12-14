@@ -1,6 +1,6 @@
 # Invoice Intake
 
-Personal skill of the owner: files invoices and statements from the owner's mail and folders into the owner's invoice folders, after one approval per run. The flow is in [`SKILL.md`](SKILL.md); the rules are `INV-01` to `INV-08` in [`../../rules/invoices.md`](../../rules/invoices.md).
+Personal skill of the owner: files invoices and statements from the owner's mail and folders into the owner's invoice folders, after one approval per run. The flow is in [`SKILL.md`](SKILL.md); the rules are `INV-01` to `INV-10` in [`../../rules/invoices.md`](../../rules/invoices.md).
 
 ## Requirements
 

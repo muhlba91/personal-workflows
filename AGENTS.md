@@ -4,7 +4,7 @@ The owner's personal workflows as agent skills, with the rules and connector con
 
 ## Layout
 
-- `common/principles/`: rules for every domain (`WF-NN`): `workflow.md` for runs, `repository.md` for this repository
+- `common/principles/`: rules for every domain (`WF-NN`): `workflow.md` for runs, `orchestration.md` (`ORC-NN`) for delegation and long runs, `repository.md` for this repository
 - `common/connectors/`: connector kinds (`mailbox`, `files`), each with a contract, one adapter file per backend and an example source file
 - `common/skills/`: skills that serve every domain (`pw-<task>`), and how to write a skill
 - `common/guides/`: how to maintain the repository
@@ -38,7 +38,7 @@ The README has Layout, Domains and Skills, Install and Configuration sections in
 - Check: judgment, or tool:<name>
 ```
 
-The ID is `<FAMILY>-<NN>`: `WF` for cross-domain rules, `INV` for finance invoices, `REV` for engineering review. Strength: `must`, `prefer`, `lean`. Status: `stated`, `observed`, `open` (never with `must`). A rule file has one H1 and one H2 per rule. Retired IDs are listed in `common/retired.txt` and never reused.
+The ID is `<FAMILY>-<NN>`: `WF` for cross-domain rules, `ORC` for orchestration, `INV` for finance invoices, `REV` for engineering review. Strength: `must`, `prefer`, `lean`. Status: `stated`, `observed`, `open` (never with `must`). A rule file has one H1 and one H2 per rule. Retired IDs are listed in `common/retired.txt` and never reused.
 
 ## Working Rules
 

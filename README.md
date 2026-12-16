@@ -17,7 +17,7 @@ This repository contains the owner's personal workflows as agent skills, with th
 | Path | Content |
 | --- | --- |
 | `AGENTS.md`, `CLAUDE.md` | Working rules for agents. `CLAUDE.md` links to `AGENTS.md`. |
-| `common/principles/` | Rules for every domain (`WF-`). |
+| `common/principles/` | Rules for every domain (`WF-`, `ORC-`). |
 | `common/connectors/` | Connector kinds with a contract, one adapter per backend and an example source file. |
 | `common/skills/` | Skills for every domain, and how to write a skill. |
 | `common/guides/` | How to maintain the repository. |
@@ -32,6 +32,7 @@ This repository contains the owner's personal workflows as agent skills, with th
 
 | Domain | Skill | Use |
 | --- | --- | --- |
+| `common` | `pw-orchestrate` | Run, resume and close long work with subagents. |
 | `finance` | `pw-finance-invoice-intake` | File invoices from mail and folders into the owner's invoice folders. |
 | `engineering` | `pw-engineering-review` | Review a change or a repository with subagents and fix the findings. |
 
@@ -42,7 +43,7 @@ A skill name is `pw-<domain>-<task>`, or `pw-<task>` for a skill that serves eve
 Link the skills of the chosen domains into `~/.claude/skills` and `~/.agents/skills`; `common` is a valid entry and there is no default:
 
 ```bash
-make install DOMAINS="finance engineering"
+make install DOMAINS="common finance engineering"
 ```
 
 The installer is idempotent, prunes links into this repository for skills outside the chosen domains and leaves other files alone. Set `PW_SKILL_DIRS` (space separated) to link elsewhere.
@@ -56,6 +57,7 @@ Config, state and scratch stay outside the repository:
 | `~/.config/personal-workflows/sources/<name>.yaml` | Connector kind, adapter and options, written by the owner from the adapter's example file. |
 | `~/.config/personal-workflows/<domain>/config.yaml` | Folder roots and preferences, written by the owner from the domain's template. |
 | `~/.local/state/personal-workflows/<domain>/` | Decisions, watermarks and the write lock, written by the skills. |
+| `~/.local/state/personal-workflows/pw-orchestrate/<id>/` | One run of `pw-orchestrate`. |
 | `~/.cache/personal-workflows/<skill>/` | Scratch of one run, deleted at the end of the run. |
 
 ---

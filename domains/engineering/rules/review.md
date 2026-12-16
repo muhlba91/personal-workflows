@@ -13,10 +13,10 @@ Rules for reviewing engineering work with subagents. A rule of the reviewed repo
 
 ## REV-02 · must · stated
 
-- Rule: Run reviewers on Sonnet, and use Opus only after the owner approves it with a stated reason.
-- Why: Opus costs more and most reviews do not need it.
-- Good: "Opus for the state migration, because a mistake loses data. OK?"
-- Bad: starting an Opus reviewer because the change is large.
+- Rule: Run reviewers on the `standard` tier of ORC-01, and use `top` only after the owner approves it with a stated reason.
+- Why: The top tier costs more and most reviews do not need it.
+- Good: "`top` for the state migration, because a mistake loses data. OK?"
+- Bad: starting a `top` reviewer because the change is large.
 - Source: stated 2026-12-16, delegation pattern.
 - Check: judgment
 
@@ -49,7 +49,7 @@ Rules for reviewing engineering work with subagents. A rule of the reviewed repo
 
 ## REV-06 · must · stated
 
-- Rule: Apply a clear fix (one obvious correction that keeps the agreed behavior and design) without asking, and ask the owner about every other finding before the next round or the report; a run inside a subagent carries on instead and returns open findings and questions to the delegating agent, which answers those with a clear answer and asks the owner only about the rest and about every approval of REV-02, REV-07 and REV-09.
+- Rule: Apply a clear fix (one obvious correction that keeps the agreed behavior and design) without asking (in a phase the caller marks read-only, report it as open instead), and ask the owner about every other finding before the next round or the report; a run inside a subagent carries on instead and returns open findings and questions to the delegating agent, which answers those with a clear answer and asks the owner only about the rest and about every approval of REV-02, REV-07 and REV-09.
 - Why: Clear fixes are easy to judge; design and behavior are the owner's call.
 - Good: fixing a broken link; asking before replacing a polling loop with an event.
 - Bad: redesigning a module because a reviewer suggested it.

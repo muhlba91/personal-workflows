@@ -18,7 +18,7 @@ Add a start date or a longer window to the prompt to widen one run.
 
 ## Privacy
 
-- Document text is sent to the session's model, or its subagents' models, and nowhere else (WF-07).
+- Document text is sent to the session's model, or its subagents' models, or into a text you approved, and nowhere else (WF-07).
 - Scratch holds copies of attachments and is deleted at the end of the run.
 - The Spark app caches downloaded attachments in its own container; deleting scratch does not clear that cache.
 

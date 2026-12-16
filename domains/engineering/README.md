@@ -5,6 +5,7 @@ Scope: code, configuration and documentation work in the owner's repositories, t
 ## Rule Families
 
 - `REV-`: review, in [`rules/review.md`](rules/review.md)
+- `ORC-01`: tiers of the reviewers, in [`../../common/principles/orchestration.md`](../../common/principles/orchestration.md)
 - `WF-`: cross-domain rules from [`../../common/principles/`](../../common/principles/), cited by the skills
 
 ## Skills

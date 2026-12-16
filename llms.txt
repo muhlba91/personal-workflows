@@ -10,6 +10,7 @@
 ## Rules and Contracts
 
 - [`common/principles/workflow.md`](common/principles/workflow.md): cross-domain workflow rules
+- [`common/principles/orchestration.md`](common/principles/orchestration.md): delegation and long-run rules
 - [`common/principles/repository.md`](common/principles/repository.md): repository rules
 - [`common/connectors/README.md`](common/connectors/README.md): connector kinds and adapters
 - [`domains/finance/README.md`](domains/finance/README.md): finance domain
@@ -24,5 +25,6 @@
 ## Skills
 
 - [`common/skills/README.md`](common/skills/README.md): how to write a skill
+- [`pw-orchestrate`](common/skills/pw-orchestrate/SKILL.md): run long work with subagents
 - [`pw-finance-invoice-intake`](domains/finance/skills/pw-finance-invoice-intake/SKILL.md): file invoices from mail and folders
 - [`pw-engineering-review`](domains/engineering/skills/pw-engineering-review/SKILL.md): review in rounds with subagents

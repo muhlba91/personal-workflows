@@ -2,7 +2,7 @@
 
 ## Add a Rule
 
-1. Pick the family: `WF` in `common/principles/`, or the domain's family in `domains/<name>/rules/`.
+1. Pick the family: `WF` or `ORC` in `common/principles/`, or the domain's family in `domains/<name>/rules/`.
 2. Take the next free number of the family; never reuse a retired ID.
 3. Write the rule in the format of `AGENTS.md` and cite it from the skills that apply it.
 4. Add a line to `CHANGELOG.md` and run `make check`.

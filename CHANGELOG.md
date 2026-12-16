@@ -4,6 +4,10 @@ One line per change to the rules: date, rule ID, what changed. Retired IDs are i
 
 ## 2026-12-16
 
+- `ORC-01` to `ORC-13`: new orchestration rules.
+- `REV-06`: a read-only run phase applies no fixes.
+- `REV-02`: reviewer models are named as tiers.
+- `WF-07`: private content goes to the provider of the owner's session or into approved text; queries and service calls count as sending.
 - `REV-01` to `REV-09`: new engineering review rules.
 - `WF-07`: private content may also go to subagent models of the same provider.
 

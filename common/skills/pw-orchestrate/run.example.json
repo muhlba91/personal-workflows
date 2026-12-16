@@ -1,0 +1,16 @@
+{
+  "id": "2026-01-31_0930-k3x9",
+  "title": "Move the example service to the new queue",
+  "status": "active",
+  "next": "phase 2, task 3",
+  "created": "2026-01-31T09:30:00Z",
+  "paused_at": null,
+  "folders": ["~/Projects/example-service"],
+  "plan": "~/.local/state/personal-workflows/pw-orchestrate/2026-01-31_0930-k3x9/plan.md",
+  "plan_revision": 1,
+  "handoff": "~/.local/state/personal-workflows/pw-orchestrate/2026-01-31_0930-k3x9/handoff.md",
+  "handoff_review_pending": false,
+  "handoff_review": { "tasks_done": 5, "plan_revision": 1 },
+  "agent": { "name": "example-agent", "session": "abc123" },
+  "resources": [{ "type": "worktree", "path": "~/Projects/example-service-k3x9" }]
+}

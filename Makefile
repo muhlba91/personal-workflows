@@ -44,5 +44,5 @@ secrets:  ## gitleaks over the working tree (.gitleaks.toml)
 skills:  ## recreate the relative skill links in .agents/skills and .claude/skills
 	scripts/link-skills.sh
 
-install:  ## link the skills of DOMAINS="finance common" into the agent skill folders
+install:  ## link the skills of DOMAINS="finance engineering" into the agent skill folders
 	scripts/install.sh $(DOMAINS)

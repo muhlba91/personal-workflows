@@ -8,7 +8,7 @@ The owner's personal workflows as agent skills, with the rules and connector con
 - `common/connectors/`: connector kinds (`mailbox`, `files`), each with a contract, one adapter file per backend and an example source file
 - `common/skills/`: skills that serve every domain (`pw-<task>`), and how to write a skill
 - `common/guides/`: how to maintain the repository
-- `domains/<name>/`: one domain: `README.md`, `rules/`, `templates/`, `skills/pw-<name>-<task>/`
+- `domains/<name>/`: one domain: `README.md`, `rules/`, `skills/pw-<name>-<task>/` and, when it has config, `templates/`
 - `.agents/skills/`, `.claude/skills`: relative links to every skill (`make skills`)
 - `common/retired.txt`: retired rule IDs, never reused
 - `OPEN-QUESTIONS.md`: decisions the owner has not made
@@ -38,7 +38,7 @@ The README has Layout, Domains and Skills, Install and Configuration sections in
 - Check: judgment, or tool:<name>
 ```
 
-The ID is `<FAMILY>-<NN>`: `WF` for cross-domain rules, `INV` for finance invoices. Strength: `must`, `prefer`, `lean`. Status: `stated`, `observed`, `open` (never with `must`). A rule file has one H1 and one H2 per rule. Retired IDs are listed in `common/retired.txt` and never reused.
+The ID is `<FAMILY>-<NN>`: `WF` for cross-domain rules, `INV` for finance invoices, `REV` for engineering review. Strength: `must`, `prefer`, `lean`. Status: `stated`, `observed`, `open` (never with `must`). A rule file has one H1 and one H2 per rule. Retired IDs are listed in `common/retired.txt` and never reused.
 
 ## Working Rules
 

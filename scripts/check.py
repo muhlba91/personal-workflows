@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FAMILIES = {"WF", "INV"}
+FAMILIES = {"WF", "INV", "REV"}
 HEADER = re.compile(
     r"^## ([A-Z][A-Z0-9]*)-(\d{2}) · (must|prefer|lean) · (stated|observed|open)\s*$"
 )

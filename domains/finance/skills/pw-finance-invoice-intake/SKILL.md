@@ -9,7 +9,7 @@ Personal skill of the owner: it encodes the owner's folders and conventions.
 
 ## Setup
 
-1. Resolve the repository: walk up from the `realpath` of this folder to the first `AGENTS.md`. If there is none, stop and say that the skill must be linked from a checkout (`make install DOMAINS=finance`).
+1. Resolve the repository: walk up from the `realpath` of this folder to the first `AGENTS.md`. If there is none, stop and say that the skill must be linked from a checkout (`make install` with `finance` among `DOMAINS`).
 2. Read `common/principles/workflow.md`, `common/principles/repository.md` and `domains/finance/rules/invoices.md`.
 3. Read `~/.config/personal-workflows/finance/config.yaml`. If it is missing, stop and print `domains/finance/templates/config.example.yaml`.
 4. For each source named there, read `~/.config/personal-workflows/sources/<name>.yaml`, then the `contract.md` of its kind and the adapter file in `common/connectors/<kind>/`. If the source file is missing, stop and print the adapter's example. Run the adapter's detect check; if it fails, stop with its message.

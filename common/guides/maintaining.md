@@ -13,7 +13,7 @@ Remove it from its file and add `<ID> <replacement or ->` to `common/retired.txt
 
 ## Add a Domain
 
-1. Create `domains/<name>/` with `README.md`, `rules/`, `templates/` and `skills/`.
+1. Create `domains/<name>/` with `README.md`, `rules/`, `skills/` and, when it has config, `templates/`.
 2. Name the rule family in the domain README and add it to `FAMILIES` in `scripts/check.py`.
 3. Run `make skills` and add the domain to the README tables.
 

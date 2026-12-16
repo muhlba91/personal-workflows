@@ -40,9 +40,9 @@ Rules for every skill of every domain.
 
 ## WF-07 · must · stated
 
-- Rule: Send the content of private sources only to the session's model and to no other service, tool or network address.
+- Rule: Send the content of private sources only to the session's model and the same provider's models of its subagents, and to no other service, tool or network address.
 - Why: Private documents hold amounts, names and numbers.
 - Good: `pdftotext` locally, then the text in the session.
 - Bad: uploading a PDF to an online converter.
-- Source: stated 2026-11-25, workflow plan.
+- Source: stated 2026-11-25, workflow plan; stated 2026-12-16, subagent models.
 - Check: judgment

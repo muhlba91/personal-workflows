@@ -14,6 +14,8 @@
 - [`common/connectors/README.md`](common/connectors/README.md): connector kinds and adapters
 - [`domains/finance/README.md`](domains/finance/README.md): finance domain
 - [`domains/finance/rules/invoices.md`](domains/finance/rules/invoices.md): invoice rules
+- [`domains/engineering/README.md`](domains/engineering/README.md): engineering domain
+- [`domains/engineering/rules/review.md`](domains/engineering/rules/review.md): review rules
 - [`common/guides/maintaining.md`](common/guides/maintaining.md): maintaining the repository
 - [`CHANGELOG.md`](CHANGELOG.md): rule changes
 - [`common/retired.txt`](common/retired.txt): retired rule IDs, never reused
@@ -23,3 +25,4 @@
 
 - [`common/skills/README.md`](common/skills/README.md): how to write a skill
 - [`pw-finance-invoice-intake`](domains/finance/skills/pw-finance-invoice-intake/SKILL.md): file invoices from mail and folders
+- [`pw-engineering-review`](domains/engineering/skills/pw-engineering-review/SKILL.md): review in rounds with subagents

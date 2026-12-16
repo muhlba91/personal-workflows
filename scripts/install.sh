@@ -8,7 +8,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 read -r -a targets <<<"${PW_SKILL_DIRS:-${HOME}/.claude/skills ${HOME}/.agents/skills}"
 
 if [[ $# -eq 0 ]]; then
-  echo "usage: install.sh DOMAIN... (e.g. finance common)" >&2
+  echo "usage: install.sh DOMAIN... (e.g. finance engineering)" >&2
   exit 2
 fi
 

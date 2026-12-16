@@ -21,7 +21,7 @@ This repository contains the owner's personal workflows as agent skills, with th
 | `common/connectors/` | Connector kinds with a contract, one adapter per backend and an example source file. |
 | `common/skills/` | Skills for every domain, and how to write a skill. |
 | `common/guides/` | How to maintain the repository. |
-| `domains/<name>/` | One domain: rules, templates and skills. |
+| `domains/<name>/` | One domain: rules, skills and, when it has config, templates. |
 | `.agents/skills/`, `.claude/skills` | Relative links to every skill (`make skills`). |
 | `scripts/`, `tests/`, `Makefile` | Installer and quality gate (`make check`). |
 | `OPEN-QUESTIONS.md`, `CHANGELOG.md`, `common/retired.txt` | Open decisions, rule changes, retired rule IDs. |
@@ -33,6 +33,7 @@ This repository contains the owner's personal workflows as agent skills, with th
 | Domain | Skill | Use |
 | --- | --- | --- |
 | `finance` | `pw-finance-invoice-intake` | File invoices from mail and folders into the owner's invoice folders. |
+| `engineering` | `pw-engineering-review` | Review a change or a repository with subagents and fix the findings. |
 
 A skill name is `pw-<domain>-<task>`, or `pw-<task>` for a skill that serves every domain; `pw` marks a personal skill. The skills are not built into any agent or product and encode one owner's folders and conventions: fork the repository and change the rules to make them yours.
 
@@ -41,7 +42,7 @@ A skill name is `pw-<domain>-<task>`, or `pw-<task>` for a skill that serves eve
 Link the skills of the chosen domains into `~/.claude/skills` and `~/.agents/skills`; `common` is a valid entry and there is no default:
 
 ```bash
-make install DOMAINS="finance common"
+make install DOMAINS="finance engineering"
 ```
 
 The installer is idempotent, prunes links into this repository for skills outside the chosen domains and leaves other files alone. Set `PW_SKILL_DIRS` (space separated) to link elsewhere.

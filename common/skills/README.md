@@ -11,7 +11,7 @@ A skill is one task of one domain, or one task that serves every domain.
 ## Write a Skill
 
 1. Create `<skill>/SKILL.md` with front matter `name` and `description`. The description says what the skill does, when not to use it and that it is a personal skill of the owner.
-2. Resolve the repository by walking up from the `realpath` of the skill folder to `AGENTS.md`. If there is none, stop and say that the skill must be linked from a checkout (`make install DOMAINS=<domain>`, or `DOMAINS=common`).
+2. Resolve the repository by walking up from the `realpath` of the skill folder to `AGENTS.md`. If there is none, stop and say that the skill must be linked from a checkout (`make install` with the domain, or `common`, among `DOMAINS`).
 3. Cite rules by ID. A skill holds no rules.
 4. Name connector capabilities, never tools; read the adapter file of each source at run time.
 5. End `SKILL.md` with a `## Done When` list.
@@ -22,12 +22,13 @@ A skill is one task of one domain, or one task that serves every domain.
 ## Conventions
 
 - Run outputs are stamped `YYYY-MM-DD_HHMM` from the clock.
-- A skill starts no subagents unless the owner asks.
-- A skill reads only: `AGENTS.md`, its `SKILL.md`, the rules it cites, each source's file, contract, adapter and content, its domain's config, decisions and output trees, its own state, and the example of a missing file.
-- Skills of different domains run in parallel; one writer per domain at a time. Sessions are interactive, because approvals need the owner.
+- A skill starts subagents only where its text or a rule it cites calls for them, or the owner asks; those it calls for are approved in advance. A rule that requires an approval still applies.
+- A skill reads only: `AGENTS.md`, its `SKILL.md`, the rules it cites, each source's file, contract, adapter and content, its domain's config, decisions and output trees, its own state, the example of a missing file, and the input its domain README names.
+- Skills of different domains run in parallel; one writer per output tree or repository at a time. Sessions are interactive, because approvals need the owner.
 
 ## Index
 
 | Skill | Domain | Use |
 | --- | --- | --- |
 | [`pw-finance-invoice-intake`](../../domains/finance/skills/pw-finance-invoice-intake/SKILL.md) | finance | File invoices from mail and folders. |
+| [`pw-engineering-review`](../../domains/engineering/skills/pw-engineering-review/SKILL.md) | engineering | Review in rounds with subagents. |

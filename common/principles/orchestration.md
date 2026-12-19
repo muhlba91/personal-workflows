@@ -6,7 +6,7 @@ Rules for delegating work to subagents and for long runs. The orchestrator is th
 
 - Rule: Give each subagent the lowest tier that can do its task: `light` for mechanical work and watching pipelines, `standard` for research, implementation and review, `top` for hard or risky work and only after the owner approves it with a stated reason; the session keeps its own model, and where the agent cannot choose a tier, say which model subagents run on and, when it is top tier, have that approved.
 - Why: Higher tiers cost more, and model names differ by agent and change over time.
-- Good: "`top` for the state migration, because a mistake loses data. OK?" Examples of light, standard and top: Claude Haiku, Sonnet, Opus; Gemini 4 Hydrogen, Neon, Carbon, which agy subagents take as `flash_lite`, `flash`, `pro`.
+- Good: "`top` for the state migration, because a mistake loses data. OK?" Examples of light, standard and top: Claude Haiku, Sonnet, Opus; Gemini 4 Hydrogen, Neon, Carbon, which agy subagents take by these names as well as `flash_lite`, `flash`, `pro`.
 - Bad: top tier because the change is large.
 - Source: stated 2026-12-16, delegation tiers.
 - Check: judgment

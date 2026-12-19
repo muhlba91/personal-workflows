@@ -1,6 +1,6 @@
 # Engineering Review
 
-Personal skill of the owner: reviews a change or a repository in rounds with subagents and applies the clear fixes. The flow is in [`SKILL.md`](SKILL.md); the rules are `REV-01` to `REV-09` in [`../../rules/review.md`](../../rules/review.md), and `ORC-01` in [`../../../../common/principles/orchestration.md`](../../../../common/principles/orchestration.md) for the reviewer tier.
+Personal skill of the owner: reviews a change or a repository in rounds with subagents and applies the clear fixes. The flow is in [`SKILL.md`](SKILL.md); the rules are `REV-01` to `REV-15` in [`../../rules/review.md`](../../rules/review.md), and `ORC-01` in [`../../../../common/principles/orchestration.md`](../../../../common/principles/orchestration.md) for the reviewer tier.
 
 ## Requirements
 

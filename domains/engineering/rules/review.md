@@ -4,7 +4,7 @@ Rules for reviewing engineering work with subagents. A rule of the reviewed repo
 
 ## REV-01 · must · stated
 
-- Rule: Start every review round except round 3 (REV-07) with two read-only subagents in parallel, each with a clean context: one runs `style-review` on the files in scope, the other checks them and the files that depend on them or sit next to them against the goal, for consistency, leanness and maintainability.
+- Rule: Start every review round except round 3 (REV-07) and a sweep round (REV-10) with two read-only subagents in parallel, each with a clean context: one runs `style-review` on the files in scope, the other checks them and the files that depend on them or sit next to them against the goal and REV-11 to REV-15; for a large or security-relevant change, add a third that checks REV-13 only.
 - Why: The author does not see the gaps of their own reasoning, and one brief for both tasks dilutes both.
 - Good: two new agents, neither told how the change was built.
 - Bad: forking the author's session, or one agent for style and goal in the first round.
@@ -22,11 +22,11 @@ Rules for reviewing engineering work with subagents. A rule of the reviewed repo
 
 ## REV-03 · prefer · observed
 
-- Rule: Brief each reviewer with the goal, the scope, what the work is optimized for, the points the owner decided or the delegating agent answered under REV-06 (not the choices of the reviewing agent) and the paths not to read (work and temporary folders, the author's notes; a plan only where the goal needs it), and leave out the author's reasoning and earlier reports.
+- Rule: Brief each reviewer with the goal, the scope, what the work is optimized for, the points the owner decided or the delegating agent answered under REV-06 (not the choices of the reviewing agent), the review criteria that the repository, its work folder or the run plan set, and the paths not to read (work and temporary folders, the author's notes; a plan only where the goal needs it), and leave out the author's reasoning and earlier reports.
 - Why: A reviewer without priorities undoes deliberate choices, and one with the author's account repeats the author's view.
 - Good: "Optimized for little custom code. Do not propose what was removed on purpose. Do not read `work/`."
 - Bad: "Review my changes", or pasting the previous round's report.
-- Source: owner instructions in past sessions, 2026-11 and 2026-12.
+- Source: owner instructions in past sessions, 2026-11 and 2026-12; stated 2026-12-19, review criteria.
 - Check: judgment
 
 ## REV-04 · prefer · stated
@@ -81,4 +81,58 @@ Rules for reviewing engineering work with subagents. A rule of the reviewed repo
 - Good: leaving the fixes uncommitted and listing them.
 - Bad: pushing because the last round was clean.
 - Source: owner approvals in past sessions name each commit and push.
+- Check: judgment
+
+## REV-10 · must · stated
+
+- Rule: For a critical change (authentication, data integrity, safety logic, irreversible migrations) or a large one carrying such risk, propose one read-only `top` reviewer, alongside round 1 or as a round of its own, and never for size alone; get each pass approved with its own reason (REV-02), have it sweep the changes and what depends on them, across repositories where the change spans them, skip style and report any serious bug, and give a concern that needs depth to a `standard` subagent.
+- Why: A stronger model catches failures of design and safety that the regular reviewers miss, at a cost that only risk justifies.
+- Good: "`top` sweep for the session handling, because a flaw exposes every account. OK?"
+- Bad: a second sweep on the approval of the first.
+- Source: stated 2026-12-19, top-tier sweep.
+- Check: judgment
+
+## REV-11 · must · stated
+
+- Rule: Check that the change matches the agreed scope, issues, architecture and data model, is easy to understand and builds nothing the deployment does not need.
+- Why: Code that is hard to follow or goes beyond the need is usually overengineered.
+- Good: "the retry queue has no caller in the agreed scope".
+- Bad: accepting an unused plugin layer because it is clean.
+- Source: stated 2026-12-19, scope and simplicity.
+- Check: judgment
+
+## REV-12 · must · stated
+
+- Rule: Check that missing or invalid input never reads as success, that tests run and can fail, that expected values come from the source rather than the output of the code and that the author's claims hold.
+- Why: A green result that proves nothing is worse than a failure.
+- Good: running a test that the author reports as passing.
+- Bad: a golden value copied from the current output.
+- Source: stated 2026-12-19, correctness and tests.
+- Check: judgment
+
+## REV-13 · must · stated
+
+- Rule: Check authentication and per-user access, injection, path traversal and SSRF, input limits, secrets and private data, least privilege, the supply chain and that errors fail closed.
+- Why: A breach is costly and often irreversible.
+- Good: "the query is not filtered by user".
+- Bad: leaving access checks to the style review.
+- Source: stated 2026-12-19, security.
+- Check: judgment
+
+## REV-14 · must · stated
+
+- Rule: Check external calls (timeouts, retries, caching, rate limits), migrations and startup, queries, major performance bottlenecks, error feedback to users and that logs and metrics are useful, safe and documented; a bottleneck kept for simplicity needs a code comment that says so.
+- Why: These faults show only in operation.
+- Good: "`serve` fails to start while the login provider is down".
+- Bad: optimizing a rare path at the cost of readability.
+- Source: stated 2026-12-19, operation.
+- Check: judgment
+
+## REV-15 · must · stated
+
+- Rule: Check that dependencies are needed, on their latest version, license-compatible and covered by Renovate, and that API changes are visible to their consumers.
+- Why: An outdated or surplus dependency causes follow-up work at once.
+- Good: "the added library is one major version behind".
+- Bad: a new dependency for a few lines of code.
+- Source: stated 2026-12-19, dependencies and contracts.
 - Check: judgment

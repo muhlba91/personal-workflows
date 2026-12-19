@@ -2,6 +2,13 @@
 
 One line per change to the rules: date, rule ID, what changed. Retired IDs are in `common/retired.txt`.
 
+## 2026-12-19
+
+- `REV-01`: a third reviewer for security on large or security-relevant changes.
+- `REV-03`: the brief carries the review criteria of the reviewed work.
+- `REV-10`: top-tier sweep for critical changes, each pass approved with a reason.
+- `REV-11` to `REV-15`: new review criteria.
+
 ## 2026-12-16
 
 - `ORC-01` to `ORC-13`: new orchestration rules.

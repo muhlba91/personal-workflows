@@ -67,11 +67,11 @@ Rules for delegating work to subagents and for long runs. The orchestrator is th
 
 ## ORC-08 · must · stated
 
-- Rule: Name the review process in every plan, by default `pw-engineering-review`, or with a reason `style-review` only, the owner or a fresh reviewer against the acceptance criteria, and propose the fresh reviewer when `pw-engineering-review` is not installed; start the review from the orchestrator session, never from a subagent, with the run's goal and the files the phase's tasks own as its scope; where local commits are approved, commit after the review (except the worktree commits of ORC-07, reviewed after the merge), staging only paths the run's tasks own and asking about one the plan lists as changed before the run; report a later change as unreviewed, let a read-only phase report without applying fixes and record round and open findings in the plan.
+- Rule: Name the review process in every plan, by default `pw-engineering-review`, `pw-engineering-cross-review` when the owner asks for a second agent (the orchestrator is then the builder, and REV-21 sets its commit order), or with a reason `style-review` only, the owner or a fresh reviewer against the acceptance criteria, and propose the fresh reviewer when `pw-engineering-review` is not installed; start the review from the orchestrator session, never from a subagent, with the run's goal and the files the phase's tasks own as its scope; where local commits are approved, commit after the review (except the worktree commits of ORC-07, reviewed after the merge), staging only paths the run's tasks own and asking about one the plan lists as changed before the run; report a later change as unreviewed, let a read-only phase report without applying fixes and record round and open findings in the plan.
 - Why: A subagent usually cannot start reviewers, and not all work is engineering.
 - Good: "Review: `style-review` only, because this is one document."
 - Bad: a subagent reviewing alone and reporting "review done".
-- Source: stated 2026-12-16, review process.
+- Source: stated 2026-12-16, review process; stated 2026-12-27, cross review.
 - Check: judgment
 
 ## ORC-09 · must · stated

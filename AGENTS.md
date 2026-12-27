@@ -12,7 +12,7 @@ The owner's personal workflows as agent skills, with the rules and connector con
 - `.agents/skills/`, `.claude/skills`: relative links to every skill (`make skills`)
 - `common/retired.txt`: retired rule IDs, never reused
 - `OPEN-QUESTIONS.md`: decisions the owner has not made
-- `scripts/`, `tests/`: `install.sh`, `link-skills.sh`, `check.py` and its tests; no script parses documents
+- `scripts/`, `tests/`: `install.sh`, `link-skills.sh`, `check.py`, `cross-review.sh` (transport of the cross review), with tests of the last two; no script parses documents
 - `plan.md`: gitignored design plan, never committed
 
 The README has Layout, Domains and Skills, Install and Configuration sections instead of the IaC skeleton's middle, because the repository is a skill collection.

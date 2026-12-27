@@ -35,7 +35,7 @@ lint-markdown:  ## rumdl (.rumdl.toml)
 rules:  ## structure checks of skills, links and rule IDs (scripts/check.py)
 	$(PYTHON) scripts/check.py
 
-test:  ## tests of the checker
+test:  ## tests of the scripts
 	$(PYTHON) -m unittest discover -s tests -v
 
 secrets:  ## gitleaks over the working tree (.gitleaks.toml)

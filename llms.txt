@@ -28,3 +28,4 @@
 - [`pw-orchestrate`](common/skills/pw-orchestrate/SKILL.md): run long work with subagents
 - [`pw-finance-invoice-intake`](domains/finance/skills/pw-finance-invoice-intake/SKILL.md): file invoices from mail and folders
 - [`pw-engineering-review`](domains/engineering/skills/pw-engineering-review/SKILL.md): review in rounds with subagents
+- [`pw-engineering-cross-review`](domains/engineering/skills/pw-engineering-cross-review/SKILL.md): review in rounds with a second agent

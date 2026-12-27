@@ -1,0 +1,12 @@
+# state.yaml in the exchange directory of one cross review
+repository: ~/src/example-tool
+scope: commits on fix-export
+base: 1a2b3c4
+version: 5d6e7f8
+reviewer: <reviewer>
+model: <model>
+round: 2
+approvals:
+  - date: 2026-01-31
+    words: "commits approved for this task"
+    scope: local commits on fix-export

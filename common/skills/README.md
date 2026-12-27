@@ -23,8 +23,8 @@ A skill is one task of one domain, or one task that serves every domain.
 
 - Run outputs are stamped `YYYY-MM-DD_HHMM` from the clock.
 - A skill starts subagents only where its text or a rule it cites calls for them, or the owner asks; those it calls for are approved in advance. A rule that requires an approval still applies.
-- A skill reads only: `AGENTS.md`, its `SKILL.md`, the rules it cites, each source's file, contract, adapter and content, its domain's config, decisions and output trees, its own state, the example of a missing file, and the input its domain README names. `pw-orchestrate` also reads its run folders, the work folders of its drafted or approved plan and the earlier sessions and documents of that work.
-- Skills of different domains run in parallel; one writer per output tree or repository at a time, except that one `pw-orchestrate` run may give separate files to parallel writers (ORC-07). Sessions are interactive, because approvals need the owner.
+- A skill reads only: `AGENTS.md`, its `SKILL.md`, the rules it cites, each source's file, contract, adapter and content, its domain's config, decisions and output trees, its own state, the example of a missing file, the adapter and example files in its own folder, and the input its domain README names. `pw-orchestrate` also reads its run folders, the work folders of its drafted or approved plan and the earlier sessions and documents of that work.
+- Skills of different domains run in parallel; one writer per output tree or repository at a time, except that one `pw-orchestrate` run may give separate files to parallel writers (ORC-07). Sessions are interactive, because approvals need the owner; the reviewer of a cross review runs headless and asks through the builder (REV-23).
 
 ## Index
 
@@ -33,3 +33,4 @@ A skill is one task of one domain, or one task that serves every domain.
 | [`pw-orchestrate`](pw-orchestrate/SKILL.md) | every domain | Run long work with subagents. |
 | [`pw-finance-invoice-intake`](../../domains/finance/skills/pw-finance-invoice-intake/SKILL.md) | finance | File invoices from mail and folders. |
 | [`pw-engineering-review`](../../domains/engineering/skills/pw-engineering-review/SKILL.md) | engineering | Review in rounds with subagents. |
+| [`pw-engineering-cross-review`](../../domains/engineering/skills/pw-engineering-cross-review/SKILL.md) | engineering | Review in rounds with a second agent. |

@@ -1,6 +1,6 @@
 # Engineering Domain
 
-Scope: code, configuration and documentation work in the owner's repositories, today review. The domain has no connector sources, config or output trees: the reviewed repository is the input, and its working tree is changed only under REV-06.
+Scope: code, configuration and documentation work in the owner's repositories, today review. The domain has no connector sources, config or output trees: the reviewed repository is the input, and its working tree is changed only under REV-06 and REV-21.
 
 ## Rule Families
 
@@ -13,3 +13,4 @@ Scope: code, configuration and documentation work in the owner's repositories, t
 | Skill | Use |
 | --- | --- |
 | [`pw-engineering-review`](skills/pw-engineering-review/SKILL.md) | Review a change or a repository with subagents and fix the findings. |
+| [`pw-engineering-cross-review`](skills/pw-engineering-cross-review/SKILL.md) | Review a change, plan or text with a second agent. |

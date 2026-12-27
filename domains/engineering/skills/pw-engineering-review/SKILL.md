@@ -1,6 +1,6 @@
 ---
 name: pw-engineering-review
-description: Personal skill of the owner. Reviews a change or a repository in rounds with subagents and applies the clear fixes. Use when the owner asks for the review loop; it starts subagents. Not for a single read-only style check (style-review); not built into any agent.
+description: Personal skill of the owner. Reviews a change or a repository in rounds with subagents and applies the clear fixes. Use when the owner asks for the review loop; it starts subagents. Not for a single read-only style check (style-review) or a review with a second agent (pw-engineering-cross-review); not built into any agent.
 ---
 
 # Engineering Review

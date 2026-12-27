@@ -31,18 +31,18 @@ Rules for every skill of every domain.
 
 ## WF-05 · must · stated
 
-- Rule: When a run copies a source's files, keep the copies in the run's own scratch directory under `~/.cache/personal-workflows/<skill>/`, delete it at the end of the run, and at the start delete that skill's scratch directories older than 24 hours.
+- Rule: When a run copies a source's files, keep the copies in the run's own scratch directory under `~/.cache/personal-workflows/<skill>/`, delete it at the end of the run, and at the start delete that skill's scratch directories older than 24 hours, except as REV-18 orders for a cross review.
 - Why: Scratch holds copies of private documents.
 - Good: `~/.cache/personal-workflows/<skill>/2026-01-31_0930-k3x9/` removed after the run.
 - Bad: attachments left in `/tmp`.
-- Source: stated 2026-11-25, workflow plan.
+- Source: stated 2026-11-25, workflow plan; stated 2026-12-27, cross review.
 - Check: judgment
 
 ## WF-07 · must · stated
 
-- Rule: Send the content of private sources only to the model provider of a session the owner starts, for the session and its subagents on every model its tool offers, or in a text the owner approved; a search or fetch query and a call to any service other than the source itself count as sending.
+- Rule: Send the content of private sources only to the model provider of a session the owner starts, for the session and its subagents on every model its tool offers, to the provider of a cross review's reviewer that the owner approved by name for this run and repository, or in a text the owner approved; a search or fetch query and a call to any service other than the source itself count as sending.
 - Why: Private documents hold amounts, names and numbers.
 - Good: `pdftotext` locally, then the text in the session.
 - Bad: uploading a PDF to an online converter.
-- Source: stated 2026-11-25, workflow plan; stated 2026-12-16, subagent models and session provider.
+- Source: stated 2026-11-25, workflow plan; stated 2026-12-16, subagent models and session provider; stated 2026-12-27, cross review.
 - Check: judgment

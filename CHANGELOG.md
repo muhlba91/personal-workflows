@@ -2,6 +2,14 @@
 
 One line per change to the rules: date, rule ID, what changed. Retired IDs are in `common/retired.txt`.
 
+## 2026-12-27
+
+- `REV-16` to `REV-23`: new cross review rules.
+- `REV-09`: a cross review commits, pushes and merges in its own order, each with approval.
+- `ORC-08`: the cross review is a review process.
+- `WF-07`: private content may go to the provider of an approved cross reviewer.
+- `WF-05`: a cross review keeps its scratch until REV-18 deletes it.
+
 ## 2026-12-19
 
 - `REV-01`: a third reviewer for security on large or security-relevant changes.

@@ -1,8 +1,8 @@
 # state.yaml in the exchange directory of one cross review
-repository: ~/src/example-tool
+repository: ~/src/example-tool  # several repositories: the folder that holds them
 scope: commits on fix-export
-base: 1a2b3c4
-version: 5d6e7f8
+base: 1a2b3c4  # several repositories: a map of repository to commit
+version: 5d6e7f8  # likewise
 reviewer: <reviewer>
 model: <model>
 round: 2

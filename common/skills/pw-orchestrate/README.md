@@ -19,6 +19,8 @@ Run pw-orchestrate pause.
 Run pw-orchestrate close.
 ```
 
+An example kickoff prompt with phase gates is in [`examples/kickoff.md`](examples/kickoff.md).
+
 ## Known Limits
 
 - The rules are instructions, not enforcement.

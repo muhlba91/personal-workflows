@@ -2,6 +2,18 @@
 
 One line per change to the rules: date, rule ID, what changed. Retired IDs are in `common/retired.txt`.
 
+## 2026-12-28
+
+- `REV-24` to `REV-26`: new review criteria for user feedback, user interfaces and time.
+- `REV-27`: new audit mode of the cross review.
+- `REV-05`, `REV-12`: check fixes against the normal case and tests against a later clock.
+- `REV-14`: user feedback moved to `REV-24`.
+- `REV-01`, `REV-19`: reviewers also check `REV-24` to `REV-26`.
+- `REV-17`: the first message names the files the reviewer must not open.
+- `ORC-11`: a run may approve force-pushes, with their history rewrite, to its own unmerged branches; a push approval may name the branches of an approved plan.
+- `pw-orchestrate`: example kickoff prompt with approvals and gates.
+- `pw-engineering-cross-review`: audit mode, several repositories, optional wait after the overview.
+
 ## 2026-12-27
 
 - `REV-16` to `REV-23`: new cross review rules.

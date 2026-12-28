@@ -35,7 +35,7 @@ This repository contains the owner's personal workflows as agent skills, with th
 | `common` | `pw-orchestrate` | Run, resume and close long work with subagents. |
 | `finance` | `pw-finance-invoice-intake` | File invoices from mail and folders into the owner's invoice folders. |
 | `engineering` | `pw-engineering-review` | Review a change or a repository with subagents and fix the findings. |
-| `engineering` | `pw-engineering-cross-review` | Review a change, plan or text with a second agent in another harness. |
+| `engineering` | `pw-engineering-cross-review` | Review a change, plan, text or whole repository with a second agent in another harness. |
 
 A skill name is `pw-<domain>-<task>`, or `pw-<task>` for a skill that serves every domain; `pw` marks a personal skill. The skills are not built into any agent or product and encode one owner's folders and conventions: fork the repository and change the rules to make them yours.
 

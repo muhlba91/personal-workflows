@@ -1,6 +1,6 @@
 # Engineering Cross Review
 
-Personal skill of the owner: has a second agent in another harness review a change, plan or text, in rounds until both converge, without the owner copying messages. The flow is in [`SKILL.md`](SKILL.md); the rules are `REV-04`, `REV-05`, `REV-09` and `REV-11` to `REV-23` in [`../../rules/review.md`](../../rules/review.md), and `ORC-01`, `ORC-02`, `ORC-05` and `ORC-11` in [`../../../../common/principles/orchestration.md`](../../../../common/principles/orchestration.md).
+Personal skill of the owner: has a second agent in another harness review a change, plan, text or whole repository, in rounds until both converge, without the owner copying messages. The flow is in [`SKILL.md`](SKILL.md); the rules are `REV-04`, `REV-05`, `REV-09` and `REV-11` to `REV-27` in [`../../rules/review.md`](../../rules/review.md), and `ORC-01`, `ORC-02`, `ORC-05` and `ORC-11` in [`../../../../common/principles/orchestration.md`](../../../../common/principles/orchestration.md).
 
 ## Requirements
 

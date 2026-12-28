@@ -23,7 +23,7 @@ While a required handoff review is not done, `handoff_review_pending` is `true`;
 2. Create the run folder (ORC-09) and `run.json` as in [`run.example.json`](run.example.json): a drafted `title`, `status` `planning`, this `agent` and session, and the current folder in `folders`. When the folder cannot be written, name the fix (a permission rule or an added directory) and stop.
 3. Explore as far as the scope needs. Adopt what exists: an earlier session, a plan or handoff document, the rules of each work folder (`AGENTS.md`, `CLAUDE.md`).
 4. Check tools, logins, access and signing; list what is missing with the command the owner runs.
-5. Write `plan.md` with a header naming this skill, the run folder and "reread after compaction", then the plan of ORC-02. A work folder may be a single file. Get it approved; with local commits, list the already changed paths in the plan. Then set `status` `active`, `folders` and the final title (at most 80 characters) and print the resume line.
+5. Write `plan.md` with a header naming this skill, the run folder and "reread after compaction", then the plan of ORC-02. A work folder may be a single file. Get it approved; with local commits, list the already changed paths in the plan. Record the approvals and gates of a kickoff message in it verbatim ([example](examples/kickoff.md)). Then set `status` `active`, `folders` and the final title (at most 80 characters) and print the resume line.
 
 ## Loop
 

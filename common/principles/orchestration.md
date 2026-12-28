@@ -94,11 +94,11 @@ Rules for delegating work to subagents and for long runs. The orchestrator is th
 
 ## ORC-11 · must · stated
 
-- Rule: Send an outward text only after the owner approves its wording, ask before each push unless the approval names repository and branch (such a push follows passing checks and review), treat a push or merge that deploys as a live change, get each force-push, history rewrite and irreversible delete approved on its own and let standing rules of the owner or a work folder outrank a plan approval.
+- Rule: Send an outward text only after the owner approves its wording, ask before each push unless the approval names repository and branch, or the branches of a plan the owner approves (such a push follows passing checks and review), treat a push or merge that deploys as a live change, get each force-push, history rewrite and irreversible delete approved on its own (a run may instead approve force-pushes, with the history rewrite they need, to its own unmerged branches, in words that name force-pushes) and let standing rules of the owner or a work folder outrank a plan approval.
 - Why: What leaves the machine or cannot be undone needs its own yes.
 - Good: "approved, and push `main` of this repository after review".
 - Bad: force-pushing a run branch because pushes were approved.
-- Source: stated 2026-12-16, outward actions.
+- Source: stated 2026-12-16, outward actions; stated 2026-12-28, run-wide force-push.
 - Check: judgment
 
 ## ORC-12 · must · stated

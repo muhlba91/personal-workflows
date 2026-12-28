@@ -2,11 +2,11 @@
 
 Rules for reviewing engineering work. A rule of the reviewed repository overrides them, but never REV-09, REV-16 to REV-18, REV-20, REV-21, REV-23 or the approvals of REV-02, REV-06 and REV-07.
 
-REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks to, the reviewer is the agent it calls in another harness. REV-01 to REV-10 govern a review with subagents, the builder's own included; the reviewer of a cross review applies REV-04, REV-11 to REV-15, REV-17 to REV-20, REV-23 and, in a sweep, REV-22.
+REV-16 to REV-23 and REV-27 govern a cross review: the builder is the agent the owner talks to, the reviewer is the agent it calls in another harness. REV-01 to REV-10 govern a review with subagents, the builder's own included; the reviewer of a cross review applies REV-04, REV-11 to REV-15, REV-17 to REV-20, REV-23 to REV-26, in a sweep REV-22 and in an audit REV-27.
 
 ## REV-01 · must · stated
 
-- Rule: Start every review round except round 3 (REV-07) and a sweep round (REV-10) with two read-only subagents in parallel, each with a clean context: one runs `style-review` on the files in scope, the other checks them and the files that depend on them or sit next to them against the goal and REV-11 to REV-15; for a large or security-relevant change, add a third that checks REV-13 only.
+- Rule: Start every review round except round 3 (REV-07) and a sweep round (REV-10) with two read-only subagents in parallel, each with a clean context: one runs `style-review` on the files in scope, the other checks them and the files that depend on them or sit next to them against the goal, REV-11 to REV-15 and REV-24 to REV-26; for a large or security-relevant change, add a third that checks REV-13 only.
 - Why: The author does not see the gaps of their own reasoning, and one brief for both tasks dilutes both.
 - Good: two new agents, neither told how the change was built.
 - Bad: forking the author's session, or one agent for style and goal in the first round.
@@ -42,7 +42,7 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 
 ## REV-05 · must · stated
 
-- Rule: Verify each finding against the files before acting on it, merge duplicates, drop invalid ones with a one-line reason and rank the rest by severity.
+- Rule: Verify each finding against the files before acting on it, merge duplicates, drop invalid ones with a one-line reason, rank the rest by severity and, before applying a fix, check it against the normal case and every other place that computes the same thing.
 - Why: Reviewers report things that are wrong or already decided.
 - Good: "dropped: the variable is read in `run.sh:12`".
 - Bad: applying a report as it arrives.
@@ -105,7 +105,7 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 
 ## REV-12 · must · stated
 
-- Rule: Check that missing or invalid input never reads as success, that tests run and can fail, that expected values come from the source rather than the output of the code and that the author's claims hold.
+- Rule: Check that missing or invalid input never reads as success, that tests run and can fail, that tests which depend on time use a fixed or relative clock and pass with a later one, that expected values come from the source rather than the output of the code and that the author's claims hold.
 - Why: A green result that proves nothing is worse than a failure.
 - Good: running a test that the author reports as passing.
 - Bad: a golden value copied from the current output.
@@ -123,7 +123,7 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 
 ## REV-14 · must · stated
 
-- Rule: Check external calls (timeouts, retries, caching, rate limits), migrations and startup, queries, major performance bottlenecks, error feedback to users and that logs and metrics are useful, safe and documented; a bottleneck kept for simplicity needs a code comment that says so.
+- Rule: Check external calls (timeouts, retries, caching, rate limits), migrations and startup, queries, major performance bottlenecks and that logs and metrics are useful, safe and documented; a bottleneck kept for simplicity needs a code comment that says so.
 - Why: These faults show only in operation.
 - Good: "`serve` fails to start while the login provider is down".
 - Bad: optimizing a rare path at the cost of readability.
@@ -150,7 +150,7 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 
 ## REV-17 · must · stated
 
-- Rule: In a cross review the builder writes, commits and keeps run state, and the reviewer changes nothing in the builder's working tree or on the remote and runs no code or docs there: to modify, build or run something it copies it into the scratch directory the builder names, uses random ports and container names and stops and removes what it started; the reviewer runs neither `pw-orchestrate`, `pw-engineering-review` nor `pw-engineering-cross-review`, no subagent of the builder starts a cross review, no flag or setting that skips the reviewer's permission checks is ever used, and the reviewer and its subagents use the `top` tier of ORC-01 only where the owner pre-approved it for named sections, phases or tasks or approves it when asked.
+- Rule: In a cross review the builder writes, commits and keeps run state, and the reviewer changes nothing in the builder's working tree or on the remote and runs no code or docs there: to modify, build or run something it copies it into the scratch directory the builder names, uses random ports and container names and stops and removes what it started; the reviewer runs neither `pw-orchestrate`, `pw-engineering-review` nor `pw-engineering-cross-review`, no subagent of the builder starts a cross review, no flag or setting that skips the reviewer's permission checks is ever used, and the reviewer and its subagents use the `top` tier of ORC-01 only where the owner pre-approved it for named sections, phases or tasks or approves it when asked; the first message names the files the reviewer must not open.
 - Why: One writer keeps the tree consistent, and a review that changes what it reviews proves nothing.
 - Good: the reviewer copies the repository to its scratch directory and runs the tests there.
 - Bad: the reviewer fixes a typo in the builder's tree.
@@ -168,7 +168,7 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 
 ## REV-19 · must · stated
 
-- Rule: A review request states the goal and acceptance criteria, what changed and why, what was left out, decisions and records touched, what to check, where the author is least sure, commands with results, planned commit subjects and security and safety impact (this overrides the exclusion of REV-03 for cross reviews only); the reviewer verifies claims itself, checks REV-11 to REV-15 and the style, rates on REV-04 and gives each finding an ID, `path:line`, problem, evidence and fix, and the builder answers every ID: fixed, rejected with evidence, or deferred with an issue the owner approved.
+- Rule: A review request states the goal and acceptance criteria, what changed and why, what was left out, decisions and records touched, what to check, where the author is least sure, commands with results, planned commit subjects and security and safety impact (this overrides the exclusion of REV-03 for cross reviews only); the reviewer verifies claims itself, checks REV-11 to REV-15, REV-24 to REV-26 and the style, rates on REV-04 and gives each finding an ID, `path:line`, problem, evidence and fix, and the builder answers every ID: fixed, rejected with evidence, or deferred with an issue the owner approved.
 - Why: A second agent starts with nothing, and a finding without an ID gets lost between rounds.
 - Good: "F3 rejected: `run.sh:12` already checks the empty case".
 - Bad: "addressed the feedback".
@@ -209,4 +209,40 @@ REV-16 to REV-23 govern a cross review: the builder is the agent the owner talks
 - Good: "the reviewer asks: should the old flag stay? Waiting for your answer."
 - Bad: the builder answering the reviewer's design question itself.
 - Source: stated 2026-12-27, cross review.
+- Check: judgment
+
+## REV-24 · must · stated
+
+- Rule: In an application that people use through a user interface, and in the API behind it, check that every failure, refusal, limit, timeout and missing result of a user action or background read shows where the user looks, and says what did not work, what still applies and what to do; entries are kept, disabled controls say why, long waits show progress, and API errors carry a code and, when waiting helps, a retry time; by default this does not apply to infrastructure, configuration, pipelines, scripts, CLIs and libraries, and a repository's own rules may opt in or out, as a whole or in part.
+- Why: A user who gets no answer cannot tell whether anything happened or what to do.
+- Good: "Refresh failed. The weather service could not be reached. Try again in a minute."
+- Bad: the error only in the console, and a button that stays disabled without a reason.
+- Source: stated 2026-12-19, review criteria; stated 2026-12-28, user feedback and its scope.
+- Check: judgment
+
+## REV-25 · must · stated
+
+- Rule: Where there is a user interface, check phone-sized screens and touch targets, keyboard use, contrast in light and dark and that no state is shown by color alone.
+- Why: These faults do not show on the author's screen.
+- Good: "the warning differs from the success state only by color".
+- Bad: reviewing the layout at desktop width only.
+- Source: stated 2026-12-19, review criteria.
+- Check: judgment
+
+## REV-26 · must · stated
+
+- Rule: Check that times carry an explicit zone, that date boundaries are handled and that data which is shown or judged carries its age and goes stale.
+- Why: Old or shifted data reads as current.
+- Good: "after midnight UTC the query returns the previous day".
+- Bad: a cached value shown without the time it was fetched.
+- Source: stated 2026-12-19, review criteria.
+- Check: judgment
+
+## REV-27 · must · stated
+
+- Rule: In an audit of a whole repository or set of plans, builder and reviewer each write their report before reading the other's, each round is a new timestamped file that is never changed afterwards, and the audit ends when each calls the other's report converged, within the rounds of REV-20; it converges on an agreed list of fixes rather than applied ones, which are then implemented and reviewed on their own, its version is each repository's tree hash and each document's checksum, and its reports are kept outside the exchange directory.
+- Why: A report written after reading the other one repeats it, and an edited one hides what changed.
+- Good: two separate first reports, then a new file for each round.
+- Bad: editing the first report to match the reviewer's.
+- Source: stated 2026-12-28, audit mode.
 - Check: judgment

@@ -13,4 +13,4 @@ Scope: code, configuration and documentation work in the owner's repositories, t
 | Skill | Use |
 | --- | --- |
 | [`pw-engineering-review`](skills/pw-engineering-review/SKILL.md) | Review a change or a repository with subagents and fix the findings. |
-| [`pw-engineering-cross-review`](skills/pw-engineering-cross-review/SKILL.md) | Review a change, plan or text with a second agent. |
+| [`pw-engineering-cross-review`](skills/pw-engineering-cross-review/SKILL.md) | Review a change, plan, text or whole repository with a second agent. |
